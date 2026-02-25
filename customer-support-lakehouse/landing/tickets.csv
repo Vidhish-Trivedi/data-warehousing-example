@@ -1,0 +1,11 @@
+ticket_id,customer_id,agent_id,issue_type,priority,status,created_at,resolved_at,sla_minutes
+T1001,C001,A001,Login Issue,High,Resolved,2025-01-10 09:15:00,2025-01-10 11:45:00,180
+T1002,C002,A002,Billing,Medium,Resolved,2025-01-10 10:05:00,2025-01-10 13:20:00,240
+T1003,C003,A003,API Bug,Critical,Resolved,2025-01-11 14:00:00,2025-01-11 18:10:00,120
+T1004,C001,A002,Feature Request,Low,Open,2025-01-12 09:30:00,,720
+T1005,C004,A004,Performance,High,Resolved,2025-01-12 11:00:00,2025-01-12 15:40:00,180
+T1006,C002,A001,Login Issue,Medium,Resolved,2025-01-13 08:25:00,2025-01-13 09:05:00,240
+T1007,C005,A005,Billing,High,Resolved,2025-01-13 10:10:00,2025-01-13 16:10:00,180
+T1008,C003,A003,API Bug,High,Resolved,2025-01-14 12:00:00,2025-01-14 12:55:00,180
+T1009,C006,A002,Onboarding,Medium,Resolved,2025-01-14 09:05:00,2025-01-14 10:45:00,240
+T1010,C004,A004,Security,Critical,Resolved,2025-01-15 19:10:00,2025-01-15 20:05:00,90

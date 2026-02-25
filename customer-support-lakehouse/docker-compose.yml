@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+
+  nifi:
+    image: apache/nifi:1.25.0
+    container_name: nifi
+    ports:
+      - "8443:8443"
+    environment:
+      - SINGLE_USER_CREDENTIALS_USERNAME=admin
+      - SINGLE_USER_CREDENTIALS_PASSWORD=adminadminadmin
+    volumes:
+      - ./landing:/data/landing
+      - ./lakehouse:/data/lakehouse
+
+  databricks:
+    image: apache/spark:3.5.1
+    container_name: databricks
+    command: >
+      /opt/spark/bin/spark-class
+      org.apache.spark.deploy.master.Master
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+    volumes:
+      - ./lakehouse:/dbfs
+      - ./databricks/conf:/opt/spark/conf
+      - ./databricks/notebooks:/notebooks
+      - ./spark:/spark

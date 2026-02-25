@@ -1,0 +1,7 @@
+customer_id,customer_name,tier,region,industry,signup_date
+C001,Acme Corp,Enterprise,US,FinTech,2023-01-10
+C002,Globex,SMB,EU,Retail,2023-03-01
+C003,Initech,Enterprise,US,SaaS,2022-11-21
+C004,Umbrella Co,MidMarket,APAC,Healthcare,2024-04-17
+C005,Stark Industries,Enterprise,US,Manufacturing,2021-07-29
+C006,Wayne Enterprises,MidMarket,EU,Logistics,2023-09-09
