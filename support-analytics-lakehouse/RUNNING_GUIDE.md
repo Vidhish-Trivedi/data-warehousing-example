@@ -47,6 +47,57 @@ pip install -r requirements.txt
 
 ## Running the Project
 
+
+### FastAPI Endpoints
+
+The project exposes several FastAPI endpoints for pipeline and analytics:
+
+```python
+@app.get("/health")
+def health():
+	return {"status": "ok"}
+
+@app.post("/run-pipeline")
+def run_pipeline(n_tickets: int = 20000):
+	result = run_all(n_tickets=n_tickets)
+	return {
+		"message": "Pipeline complete",
+		"kpi_preview": result["kpi_preview"],
+		"paths": {
+			"bronze": result["bronze"],
+			"silver": result["silver"],
+		}
+	}
+
+@app.get("/kpi/sla")
+def kpi_sla(limit: int = 50):
+	engine = get_engine()
+	with engine.begin() as cxn:
+		rows = cxn.execute(text("""
+			SELECT *
+			FROM dw.v_kpi_sla_compliance
+			ORDER BY year DESC, month DESC, total_tickets DESC
+			LIMIT :limit
+		"""), {"limit": limit}).mappings().all()
+	return {"rows": rows}
+```
+
+#### Usage
+
+- **Health Check:**
+  - `GET /health` returns `{"status": "ok"}`
+- **Run Pipeline:**
+  - `POST /run-pipeline` (optionally with `n_tickets` param) triggers the ETL pipeline.
+- **Query KPI:**
+  - `GET /kpi/sla?limit=50` returns SLA compliance KPIs.
+
+You can use tools like `curl`, Postman, or your browser to interact with these endpoints while the app is running.
+
+Eg:
+```bash
+curl -X POST "http://localhost:8000/run-pipeline?n_tickets=20000"
+```
+
 ### 1. Using Docker Compose
 
 To run the project with Docker Compose:
